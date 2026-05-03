@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:Segoe UI;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Lights */
+.light{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  display:inline-block;
+  margin:10px;
+  background:gray;
+  transition:0.5s;
+}
+
+/* Balloons */
+.balloon{
+  position:absolute;
+  bottom:-100px;
+  width:50px;
+  height:70px;
+  border-radius:50%;
+  background:red;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); }
+  100%{ transform:translateY(-120vh); }
+}
+
+/* Cake */
+.cake{
+  margin-top:50px;
+}
+
+.layer{
+  width:200px;
+  height:60px;
+  background:pink;
+  margin:auto;
+  border-radius:10px;
+}
+
+.candle{
+  width:10px;
+  height:40px;
+  background:white;
+  margin:5px;
+  display:inline-block;
+  position:relative;
+}
+
+.flame{
+  width:10px;
+  height:10px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-12px;
+  left:0;
+  animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+  from{ opacity:1; }
+  to{ opacity:0.5; }
+}
+
+/* Message */
+#message{
+  opacity:0;
+  transition:2s;
+  font-size:22px;
+  margin-top:20px;
+}
+
+/* Button */
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  background:#ff4081;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<!-- Lights -->
+<div id="lights"></div>
+
+<!-- Cake -->
+<div class="cake">
+  <div id="candles"></div>
+  <div class="layer"></div>
+</div>
+
+<!-- Message -->
+<div id="message">
+  Wishing you happiness, smiles and unlimited cake 🍰✨
+</div>
+
+<!-- Button -->
+<button onclick="blowCandles()">Blow Candles 🕯️</button>
+
+<audio id="music" src="hbd.mp3" loop></audio>
+
+<script>
+
+/* AUTO START */
+window.onload = function(){
+
+  /* Play music (needs user interaction sometimes) */
+  document.body.addEventListener("click", ()=>{
+    document.getElementById("music").play();
+  }, { once:true });
+
+  createLights();
+  createBalloons();
+  createCandles();
+
+  setTimeout(()=>{
+    document.getElementById("message").style.opacity = 1;
+  },4000);
+}
+
+/* Lights */
+function createLights(){
+  let container = document.getElementById("lights");
+  for(let i=0;i<10;i++){
+    let l = document.createElement("div");
+    l.className="light";
+    container.appendChild(l);
+
+    setTimeout(()=>{
+      l.style.background = randomColor();
+    }, i*300);
+  }
+}
+
+/* Balloons */
+function createBalloons(){
+  for(let i=0;i<10;i++){
+    let b = document.createElement("div");
+    b.className="balloon";
+    b.style.left = Math.random()*100+"vw";
+    b.style.background = randomColor();
+    b.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(b);
+  }
+}
+
+/* Candles */
+function createCandles(){
+  let c = document.getElementById("candles");
+  for(let i=0;i<5;i++){
+    let candle = document.createElement("div");
+    candle.className="candle";
+
+    let flame = document.createElement("div");
+    flame.className="flame";
+
+    candle.appendChild(flame);
+    c.appendChild(candle);
+  }
+}
+
+/* Blow Candles */
+function blowCandles(){
+  document.querySelectorAll(".flame").forEach(f=>{
+    f.style.display="none";
+  });
+}
+
+/* Random Color */
+function randomColor(){
+  return "hsl("+Math.random()*360+",100%,60%)";
+}
+
+</script>
+
+</body>
+</html>
